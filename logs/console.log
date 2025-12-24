@@ -1,0 +1,86 @@
+2025-12-24 20:57:53.748 | INFO     | __main__:blast_off:55 - Getting started. DO NOT TOUCH THE GAME OR REMOVE YOUR MEMORY CARD.
+2025-12-24 20:57:53.748 | INFO     | __main__:blast_off:57 - Ensuring db structure.
+2025-12-24 20:57:53.748 | INFO     | __main__:blast_off:63 - Updating DAT mod.
+2025-12-24 20:57:54.189 | SUCCESS  | common.update:download_dat_files:302 - DQX game path is valid.
+2025-12-24 20:57:54.190 | INFO     | common.update:download_dat_files:345 - Downloading DAT1 and IDX files.
+2025-12-24 20:58:01.796 | SUCCESS  | common.update:download_dat_files:355 - Translation files downloaded.
+2025-12-24 20:58:01.799 | INFO     | __main__:blast_off:71 - Checking user_settings.ini.
+2025-12-24 20:58:01.799 | INFO     | common.process:wait_for_dqx_to_launch:37 - Launch DQX and log in to continue.
+2025-12-24 20:59:05.196 | SUCCESS  | common.process:wait_for_dqx_to_launch:43 - DQXGame.exe found. Make sure you're on the "Important notice" screen.
+2025-12-24 20:59:23.659 | ERROR    | __main__:blast_off:97 - An exception occurred. dqxclarity will exit.
+Traceback (most recent call last):
+
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+
+  File "C:\dqx\SquareEnix\dqxclarity\main.py", line 102, in <module>
+    blast_off()
+    └ <Command blast-off>
+
+  File "C:\dqx\SquareEnix\dqxclarity\venv\Lib\site-packages\click\core.py", line 1157, in __call__
+    return self.main(*args, **kwargs)
+           │    │     │       └ {}
+           │    │     └ ()
+           │    └ <function BaseCommand.main at 0x083B7CA8>
+           └ <Command blast-off>
+  File "C:\dqx\SquareEnix\dqxclarity\venv\Lib\site-packages\click\core.py", line 1078, in main
+    rv = self.invoke(ctx)
+         │    │      └ <click.core.Context object at 0x04D43A90>
+         │    └ <function Command.invoke at 0x083B82F8>
+         └ <Command blast-off>
+  File "C:\dqx\SquareEnix\dqxclarity\venv\Lib\site-packages\click\core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           │   │      │    │           │   └ {'player_names': True, 'npc_names': True, 'update_dat': True, 'disable_update_check': True, 'communication_window': False, 'c...
+           │   │      │    │           └ <click.core.Context object at 0x04D43A90>
+           │   │      │    └ <function blast_off at 0x083C6348>
+           │   │      └ <Command blast-off>
+           │   └ <function Context.invoke at 0x083B77A8>
+           └ <click.core.Context object at 0x04D43A90>
+  File "C:\dqx\SquareEnix\dqxclarity\venv\Lib\site-packages\click\core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+                       │       └ {'player_names': True, 'npc_names': True, 'update_dat': True, 'disable_update_check': True, 'communication_window': False, 'c...
+                       └ ()
+
+> File "C:\dqx\SquareEnix\dqxclarity\main.py", line 75, in blast_off
+    wait_for_dqx_to_launch()
+    └ <function wait_for_dqx_to_launch at 0x03BDC8E8>
+
+  File "C:\dqx\SquareEnix\dqxclarity\common\process.py", line 46, in wait_for_dqx_to_launch
+    if writer.pattern_scan(pattern=notice_string, data_only=True):
+       │      │                    └ b'\\xE5\\x8B\\x95\\xE7\\x94\\xBB\\xE3\\x83\\xBB\\xE7\\x94\\x9F\\xE9\\x85\\x8D\\xE4\\xBF\\xA1\\xE3\\x83\\xBB\\xE7\\x94\\xBB\\x...
+       │      └ <function MemWriter.pattern_scan at 0x03BDC4D8>
+       └ <common.memory.MemWriter object at 0x04D3A9D0>
+
+  File "C:\dqx\SquareEnix\dqxclarity\common\memory.py", line 86, in pattern_scan
+    return self.proc.pattern_scan_all(
+           │    │    └ <function Pymem.pattern_scan_all at 0x03BD96B8>
+           │    └ <pymem.Pymem object at 0x083CA270>
+           └ <common.memory.MemWriter object at 0x04D3A9D0>
+
+  File "C:\dqx\SquareEnix\dqxclarity\pymem\__init__.py", line 358, in pattern_scan_all
+    return pymem.pattern.pattern_scan_all(
+           │     │       └ <function pattern_scan_all at 0x03BD9348>
+           │     └ <module 'pymem.pattern' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\pattern.py'>
+           └ <module 'pymem' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\__init__.py'>
+
+  File "C:\dqx\SquareEnix\dqxclarity\pymem\pattern.py", line 163, in pattern_scan_all
+    next_region, page_found = scan_pattern_page(
+    │                         └ <function scan_pattern_page at 0x03BD9208>
+    └ 41885696
+
+  File "C:\dqx\SquareEnix\dqxclarity\pymem\pattern.py", line 40, in scan_pattern_page
+    mbi = pymem.memory.virtual_query(handle, address)
+          │     │      │             │       └ 41885696
+          │     │      │             └ 1444
+          │     │      └ <function virtual_query at 0x03BC8BB8>
+          │     └ <module 'pymem.memory' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\memory.py'>
+          └ <module 'pymem' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\__init__.py'>
+
+  File "C:\dqx\SquareEnix\dqxclarity\pymem\memory.py", line 1119, in virtual_query
+    raise pymem.exception.WinAPIError(error_code)
+          │     │         │           └ 5
+          │     │         └ <class 'pymem.exception.WinAPIError'>
+          │     └ <module 'pymem.exception' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\exception.py'>
+          └ <module 'pymem' from 'C:\\dqx\\SquareEnix\\dqxclarity\\pymem\\__init__.py'>
+
+pymem.exception.WinAPIError: Windows api error, error_code: 5
